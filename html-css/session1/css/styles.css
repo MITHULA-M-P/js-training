@@ -1,0 +1,203 @@
+/*
+===========================================
+Task 2.1
+Why is the stylesheet linked in <head>?
+
+The browser loads the CSS before rendering the webpage,
+so the page appears styled immediately without showing
+unstyled content.
+===========================================
+*/
+
+/* Apply border-box to all elements */
+* {
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Main Heading */
+h1 {
+    text-align: center;
+    color: #1e3a8a;
+    margin-bottom: 20px;
+}
+
+/*
+===========================================
+Task 2.2 - CSS Selectors
+===========================================
+*/
+
+/* Tag Selector */
+h2 {
+    color: #0066cc;
+    border-bottom: 2px solid #0066cc;
+    padding-bottom: 5px;
+    margin-top: 30px;
+}
+
+/* Class Selector */
+.highlight {
+    background-color: yellow;
+    padding: 5px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* ID Selector */
+#contact-section {
+    background-color: #dff6ff;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+/*
+Observation:
+If both a class selector and a tag selector style
+the same element with conflicting properties,
+the class selector wins because it has higher specificity.
+*/
+
+/*
+===========================================
+Task 2.3 - CSS Cascade
+===========================================
+*/
+
+p {
+    color: black;
+}
+
+.intro-text {
+    color: blue;
+}
+
+#about-paragraph {
+    color: green;
+}
+
+/*
+Questions:
+
+1. What colour is the paragraph and why?
+
+Answer:
+The paragraph is GREEN because the ID selector has the
+highest specificity.
+
+2. What would you need to do to make the p selector win?
+
+Answer:
+Remove the ID and class selectors or use !important
+(not recommended).
+
+3. Specificity order:
+
+Element Selector < Class Selector < ID Selector
+*/
+
+/* Lists */
+ul {
+    padding-left: 20px;
+}
+
+ol {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* Links */
+a {
+    color: #0066cc;
+    text-decoration: none;
+}
+
+a:hover {
+    color: red;
+    text-decoration: underline;
+}
+
+/* Images */
+img {
+    display: block;
+    margin-top: 20px;
+    border-radius: 8px;
+    max-width: 100%;
+}
+
+/* Horizontal Line */
+hr {
+    margin: 30px 0;
+}
+/*
+=====================================
+Navigation
+=====================================
+*/
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+nav {
+    margin-top: 15px;
+}
+
+nav a {
+    margin-right: 20px;
+    color: #0066cc;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: red;
+    text-decoration: underline;
+}
+
+/*
+Explore:
+
+href="#about" scrolls to the element whose
+id is "about". The browser searches for the
+matching id and automatically jumps to it.
+*/
+
+/*
+=====================================
+Sections
+=====================================
+*/
+
+section {
+    margin-bottom: 40px;
+}
+
+/*
+=====================================
+Footer
+=====================================
+*/
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #ccc;
+    color: gray;
+    font-size: 14px;
+}
