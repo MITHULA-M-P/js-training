@@ -5,4 +5,4 @@ function displayResult(name: string, marks: number): string {
   return `${name} scored ${marks} marks`;
 }
 
-console.log(displayResult(studentName, score));
+console.log(displayResult(studentName, score)); 
