@@ -1,0 +1,194 @@
+/*
+====================================================
+
+Task 1
+
+CSS Variables
+
+Variables are defined inside :root.
+
+They can be reused throughout
+the stylesheet using var().
+
+====================================================
+*/
+
+:root{
+
+    --primary:#1e3a8a;
+
+    --secondary:#4f46e5;
+
+    --background:#f4f4f4;
+
+    --text:#333333;
+
+    --card:#dbeafe;
+}
+
+*{
+
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    background:var(--background);
+
+    color:var(--text);
+
+    margin:0;
+
+    padding:20px;
+}
+
+h1,h2{
+
+    color:var(--primary);
+}
+
+/*======================================
+Task 1
+======================================*/
+
+.variable-card{
+
+    background:var(--card);
+
+    border-left:6px solid var(--secondary);
+
+    padding:20px;
+
+    border-radius:8px;
+}
+
+/*======================================
+
+Task 2
+
+clamp(min,preferred,max)
+
+Automatically scales between
+minimum and maximum values.
+
+No media queries required.
+
+======================================*/
+
+.fluid-heading{
+
+    font-size:clamp(1rem,5vw,2.5rem);
+
+    text-align:center;
+
+    color:var(--secondary);
+}
+
+/*======================================
+
+Task 3
+
+grid-template-areas
+
+Uses names instead of numbers
+to place items.
+
+======================================*/
+
+.grid-layout{
+
+    display:grid;
+
+    grid-template-columns:220px 1fr;
+
+    grid-template-areas:
+
+    "header header"
+
+    "sidebar main"
+
+    "footer footer";
+
+    gap:10px;
+
+    margin-top:20px;
+}
+
+.g-header{
+
+    grid-area:header;
+
+    background:#4f46e5;
+
+    color:white;
+
+    padding:20px;
+}
+
+.g-sidebar{
+
+    grid-area:sidebar;
+
+    background:#818cf8;
+
+    padding:20px;
+}
+
+.g-main{
+
+    grid-area:main;
+
+    background:white;
+
+    padding:20px;
+}
+
+.g-footer{
+
+    grid-area:footer;
+
+    background:#1e293b;
+
+    color:white;
+
+    padding:20px;
+}
+
+/*======================================
+
+Task 4
+
+aspect-ratio
+
+Maintains width : height ratio
+automatically.
+
+Useful for images,
+cards,
+videos,
+thumbnails.
+
+======================================*/
+
+.aspect-card{
+
+    width:300px;
+
+    aspect-ratio:16/9;
+
+    background:#dbeafe;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-weight:bold;
+
+    border-radius:8px;
+
+    margin:auto;
+}

@@ -1,0 +1,243 @@
+/*
+======================================================
+
+Task 4.2
+
+This page follows
+
+Mobile First Design
+
+Base styles are written first.
+
+Larger screens are handled using
+min-width media queries.
+
+Difference
+
+min-width
+
+Starts from mobile
+and enhances for larger devices.
+
+max-width
+
+Starts from desktop
+and adjusts for smaller devices.
+
+======================================================
+*/
+
+*{
+
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    margin:0;
+
+    padding:20px;
+
+    background:#f4f4f4;
+
+    line-height:1.6;
+}
+
+h1{
+
+    text-align:center;
+
+    color:#1e3a8a;
+}
+
+hr{
+
+    margin:40px 0;
+}
+
+/*========================================
+
+Task 4.2
+
+Mobile First
+
+========================================*/
+
+.responsive-box{
+
+    background:#fef3c7;
+
+    padding:1rem;
+
+    font-size:.9rem;
+
+    border-radius:8px;
+}
+
+/*========================================
+
+Task 4.3
+
+Navigation
+
+Mobile
+
+========================================*/
+
+.resp-nav{
+
+    background:#1e1b4b;
+
+    padding:1rem;
+
+    border-radius:8px;
+}
+
+.resp-logo{
+
+    color:white;
+
+    font-size:1.3rem;
+
+    font-weight:bold;
+
+    margin-bottom:.8rem;
+}
+
+.resp-links{
+
+    display:flex;
+
+    flex-direction:column;
+
+    list-style:none;
+
+    margin:0;
+
+    padding:0;
+
+    gap:.8rem;
+}
+
+.resp-links a{
+
+    text-decoration:none;
+
+    color:#a5b4fc;
+
+    font-weight:bold;
+}
+
+.resp-links a:hover{
+
+    color:white;
+}
+
+/*========================================
+
+Task 4.4
+
+Responsive Images
+
+max-width:100%
+
+Prevents images from overflowing
+their parent container.
+
+height:auto
+
+Maintains the original aspect ratio.
+
+========================================*/
+
+.image-section{
+
+    margin-top:30px;
+}
+
+img{
+
+    max-width:100%;
+
+    height:auto;
+
+    display:block;
+
+    border-radius:8px;
+}
+
+/*========================================
+
+Tablet
+
+768px+
+
+========================================*/
+
+@media (min-width:768px){
+
+.responsive-box{
+
+    background:#d1fae5;
+
+    padding:2rem;
+
+    font-size:1rem;
+}
+
+.resp-nav{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+}
+
+.resp-logo{
+
+    margin-bottom:0;
+}
+
+.resp-links{
+
+    flex-direction:row;
+
+    gap:2rem;
+}
+
+}
+
+/*========================================
+
+Desktop
+
+1024px+
+
+========================================*/
+
+@media (min-width:1024px){
+
+.responsive-box{
+
+    background:#dbeafe;
+
+    padding:3rem;
+
+    font-size:1.2rem;
+
+    max-width:800px;
+
+    margin:auto;
+}
+
+body{
+
+    max-width:1200px;
+
+    margin:auto;
+}
+
+}

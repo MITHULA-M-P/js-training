@@ -1,0 +1,142 @@
+/*
+============================================
+
+Task 1.1
+
+px
+Fixed unit.
+
+%
+Relative to parent element.
+
+rem
+Relative to root html font size.
+
+vw
+Relative to viewport width.
+
+Choose px when an exact fixed size is needed.
+
+Choose rem for scalable typography.
+
+Choose % for responsive layouts.
+
+============================================
+*/
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    font-size:16px;
+}
+
+body{
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    max-width:900px;
+
+    margin:auto;
+
+    padding:20px;
+
+    background:#f5f5f5;
+}
+
+h1{
+
+    text-align:center;
+}
+
+.box-px,
+.box-percent,
+.box-rem,
+.box-vw{
+
+    padding:1rem;
+
+    margin-bottom:1rem;
+
+    border:2px solid #444;
+
+    font-weight:bold;
+}
+
+.box-px{
+
+    width:300px;
+
+    background:#f0f4ff;
+}
+
+.box-percent{
+
+    width:50%;
+
+    background:#fff0f4;
+}
+
+.box-rem{
+
+    width:20rem;
+
+    background:#f0fff4;
+}
+
+.box-vw{
+
+    width:60vw;
+
+    background:#fffbf0;
+}
+
+/*
+============================================
+
+Task 1.2
+
+px
+Always fixed.
+
+rem
+Uses root html font size.
+
+em
+Uses parent element font size.
+
+Changing html font-size affects rem.
+
+Changing parent font-size affects em.
+
+============================================
+*/
+
+.font-demo{
+
+    font-size:12px;
+
+    margin-top:40px;
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:8px;
+}
+
+.px-text{
+
+    font-size:20px;
+}
+
+.rem-text{
+
+    font-size:1rem;
+}
+
+.em-text{
+
+    font-size:1.5em;
+}
