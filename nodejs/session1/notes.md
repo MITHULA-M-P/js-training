@@ -2,13 +2,13 @@
 
 ## package.json
 
-- name – project name
-- version – project version
-- description – project description
-- main – entry file
-- scripts – commands that can be run using npm
-- author – developer name
-- license – project license
+- name – project name.
+- version – project version.
+- description – project description.
+- main – entry file.
+- scripts – commands that can be run using npm.
+- author – developer name.
+- license – project license.
 
 ## npm scripts
 
