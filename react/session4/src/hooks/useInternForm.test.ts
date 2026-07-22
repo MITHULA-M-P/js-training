@@ -32,3 +32,60 @@ test('reset clears the form', () => {
   expect(result.current.form.name).toBe('')
   expect(result.current.error).toBe('')
 })
+
+test('shows error when name is empty', () => {
+  // Arrange
+  const { result } = renderHook(() => useInternForm())
+
+  // Act
+  act(() => {
+    result.current.isValid()
+  })
+
+  // Assert
+  expect(result.current.error).toBe('Name is required')
+})
+test('returns true when name is Sneha and score is 88', () => {
+  // Arrange
+  const { result } = renderHook(() => useInternForm())
+
+  // Act
+  act(() => {
+    result.current.handleChange({
+      target: {
+        name: 'name',
+        value: 'Sneha',
+        type: 'text',
+      },
+    } as React.ChangeEvent<HTMLInputElement>)
+
+    result.current.handleChange({
+      target: {
+        name: 'score',
+        value: '88',
+        type: 'number',
+      },
+    } as React.ChangeEvent<HTMLInputElement>)
+  })
+
+  // Assert
+  expect(result.current.isValid()).toBe(true)
+})
+test('handleChange updates the name field', () => {
+  // Arrange
+  const { result } = renderHook(() => useInternForm())
+
+  // Act
+  act(() => {
+    result.current.handleChange({
+      target: {
+        name: 'name',
+        value: 'Sneha',
+        type: 'text',
+      },
+    } as React.ChangeEvent<HTMLInputElement>)
+  })
+
+  // Assert
+  expect(result.current.form.name).toBe('Sneha')
+})
