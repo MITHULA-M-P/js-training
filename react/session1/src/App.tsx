@@ -1,7 +1,7 @@
 import './App.css'
 
-import Greeting from './Greeting'
-import TsxRules from './TsxRules'
+import Greeting from './Greetings'
+import TsxRules from './Tsxrules'
 import StyledCard from './StyledCard'
 import Profile from './Profile'
 import SkillList from './SkillList'
