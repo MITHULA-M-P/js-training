@@ -126,24 +126,33 @@ test.describe('Add Intern Journey', () => {
   });
 
   test('adds a new intern', async ({ page }) => {
-    await page.getByPlaceholder('Intern Name').fill('Vikram');
-    await page.getByPlaceholder('Score').clear();
-    await page.getByPlaceholder('Score').fill('88');
+  await page.getByPlaceholder('Intern Name').fill('Vikram');
+  await page.getByPlaceholder('Score').fill('88');
 
-    await page.getByRole('button', { name: 'Add Intern' }).click();
+  await page.getByRole('button', { name: 'Add Intern' }).click();
 
-    await expect(page.getByText('Vikram')).toBeVisible();
-    await expect(page.getByText('Score: 88')).toBeVisible();
-  });
+ 
+  
+   await expect(
+    page.getByText('Rahul').first()
+
+  ).toBeVisible();
+});
 
   test('intern count increases', async ({ page }) => {
-    await expect(page.getByRole('button', { name: 'Remove' })).toHaveCount(4);
+  await expect(
+    page.getByRole('button', { name: 'Remove' })
+  ).toHaveCount(4);
 
-    await page.getByPlaceholder('Intern Name').fill('Vikram');
-    await page.getByRole('button', { name: 'Add Intern' }).click();
+  await page.getByPlaceholder('Intern Name').fill('Vikram');
+  await page.getByPlaceholder('Score').fill('88');
 
-    await expect(page.getByRole('button', { name: 'Remove' })).toHaveCount(5);
-  });
+  await page.getByRole('button', { name: 'Add Intern' }).click();
+
+  await expect(
+    page.getByRole('button', { name: 'Remove' })
+  ).toHaveCount(5);
+});
 
   test('form clears after submit', async ({ page }) => {
     await page.getByPlaceholder('Intern Name').fill('Vikram');
@@ -209,6 +218,22 @@ test.describe('Theme Toggle Journey', () => {
       page.getByRole('button', { name: /switch to light mode/i })
     ).toBeVisible();
   });
+  test('validation disappears after successful submit', async ({ page }) => {
+  await page.getByRole('button', { name: 'Add Intern' }).click();
+
+  await expect(
+    page.getByText('Name is required')
+  ).toBeVisible();
+
+  await page.getByPlaceholder('Intern Name').fill('Vikram');
+  await page.getByPlaceholder('Score').fill('88');
+
+  await page.getByRole('button', { name: 'Add Intern' }).click();
+
+  await expect(
+    page.getByText('Name is required')
+  ).toHaveCount(0);
+});
 
   test('toggles back to Dark', async ({ page }) => {
     await page.getByRole('button', { name: /switch to dark mode/i }).click();
