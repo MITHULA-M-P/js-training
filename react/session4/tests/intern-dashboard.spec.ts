@@ -131,12 +131,10 @@ test.describe('Add Intern Journey', () => {
 
   await page.getByRole('button', { name: 'Add Intern' }).click();
 
- 
-  
    await expect(
     page.getByText('Rahul').first()
 
-  ).toBeVisible();
+  ).toBeVisible()
 });
 
   test('intern count increases', async ({ page }) => {
