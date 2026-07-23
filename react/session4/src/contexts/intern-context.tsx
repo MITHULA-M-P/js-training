@@ -69,9 +69,15 @@ export function InternProvider({ children }: InternProviderProps) {
   }, [])
 
   function addIntern(intern: Intern): void {
-    setInterns(prev => [...prev, intern])
-  }
+  console.log('Adding intern:', intern)
 
+  setInterns(prev => {
+    console.log('Before:', prev)
+    const updated = [...prev, intern]
+    console.log('After:', updated)
+    return updated
+  })
+}
   function removeIntern(id: number): void {
     setInterns(prev => prev.filter(intern => intern.id !== id))
   }
