@@ -125,16 +125,28 @@ test.describe('Add Intern Journey', () => {
     await page.goto('/');
   });
 
-  test('adds a new intern', async ({ page }) => {
+ test('adds a new intern', async ({ page }) => {
+  // Verify initial state
+  await expect(
+    page.getByRole('button', { name: 'Remove' })
+  ).toHaveCount(4);
+
+  // Fill the form
   await page.getByPlaceholder('Intern Name').fill('Vikram');
   await page.getByPlaceholder('Score').fill('88');
 
+  // Submit
   await page.getByRole('button', { name: 'Add Intern' }).click();
 
-   await expect(
-    page.getByText('Rahul').first()
+  // Wait until the new intern is added
+  await expect(
+    page.getByRole('button', { name: 'Remove' })
+  ).toHaveCount(5);
 
-  ).toBeVisible()
+  // Verify Vikram is displayed
+  await expect(
+    page.getByText('Vikram', { exact: true })
+  ).toBeVisible();
 });
 
   test('intern count increases', async ({ page }) => {
