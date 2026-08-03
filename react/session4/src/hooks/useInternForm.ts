@@ -28,21 +28,23 @@ function useInternForm(): UseInternFormReturn {
   const [form, setForm] = useState<InternFormState>(initialForm)
   const [error, setError] = useState<string>('')
 
-  function handleChange(
-    e: ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ): void {
-    const { name, value, type } = e.target
+ function handleChange(
+  e: ChangeEvent<HTMLInputElement | HTMLSelectElement>
+): void {
+  const { name, value, type } = e.target;
 
-    setForm(prev => ({
-      ...prev,
-      [name]:
-        type === 'checkbox'
-          ? (e.target as HTMLInputElement).checked
-          : name === 'score'
+  setError(''); // Add this line
+
+  setForm(prev => ({
+    ...prev,
+    [name]:
+      type === 'checkbox'
+        ? (e.target as HTMLInputElement).checked
+        : name === 'score'
           ? Number(value)
           : value,
-    }))
-  }
+  }));
+}
 
   function handleReset(): void {
     setForm(initialForm)
