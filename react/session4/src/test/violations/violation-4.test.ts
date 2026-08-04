@@ -1,7 +1,15 @@
-import { test, expect } from 'vitest'
+import { afterEach, expect, test, vi } from 'vitest'
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+})
 
 test('loads interns from API', async () => {
-  const response = await fetch('http://localhost:5173/api/interns')
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+    json: async () => [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }],
+  }))
+
+  const response = await fetch('/api/interns')
 
   const data = await response.json()
 

@@ -1,4 +1,6 @@
 import { useState, type ChangeEvent } from 'react'
+import { validateInternForm } from '../utils/intern-validation'
+import type { Intern } from '../utils/intern-utils'
 
 interface InternFormState {
   name: string
@@ -15,6 +17,7 @@ interface UseInternFormReturn {
   ) => void
   handleReset: () => void
   isValid: () => boolean
+  submit: () => void
 }
 
 const initialForm: InternFormState = {
@@ -24,7 +27,9 @@ const initialForm: InternFormState = {
   role: 'Frontend',
 }
 
-function useInternForm(): UseInternFormReturn {
+function useInternForm(
+  addIntern?: (intern: Omit<Intern, 'id'>) => void
+): UseInternFormReturn {
   const [form, setForm] = useState<InternFormState>(initialForm)
   const [error, setError] = useState<string>('')
 
@@ -51,19 +56,26 @@ function useInternForm(): UseInternFormReturn {
     setError('')
   }
 
-  function isValid(): boolean {
-    if (!form.name.trim()) {
-      setError('Name is required')
-      return false
-    }
+function isValid(): boolean {
+  const validationError = validateInternForm(
+    form.name,
+    form.score
+  )
 
-    if (form.score < 0 || form.score > 100) {
-      setError('Score must be between 0 and 100')
-      return false
-    }
+  if (validationError) {
+    setError(validationError)
+    return false
+  }
 
-    setError('')
-    return true
+  setError('')
+  return true
+}
+
+  function submit(): void {
+    if (!isValid() || !addIntern) return
+
+    addIntern(form)
+    handleReset()
   }
 
   return {
@@ -72,6 +84,7 @@ function useInternForm(): UseInternFormReturn {
     handleChange,
     handleReset,
     isValid,
+    submit,
   }
 }
 
