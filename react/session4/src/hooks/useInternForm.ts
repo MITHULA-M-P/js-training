@@ -1,13 +1,6 @@
 import { useState, type ChangeEvent } from 'react'
-import { validateInternForm } from '../utils/intern-validation'
-import type { Intern } from '../utils/intern-utils'
-
-interface InternFormState {
-  name: string
-  score: number
-  isPresent: boolean
-  role: string
-}
+import { validateInternForm } from '../services/intern-service'
+import type { InternFormState } from '../types/intern'
 
 interface UseInternFormReturn {
   form: InternFormState
@@ -28,7 +21,7 @@ const initialForm: InternFormState = {
 }
 
 function useInternForm(
-  addIntern?: (intern: Omit<Intern, 'id'>) => void
+  addIntern?: (form: InternFormState) => void
 ): UseInternFormReturn {
   const [form, setForm] = useState<InternFormState>(initialForm)
   const [error, setError] = useState<string>('')
@@ -57,10 +50,7 @@ function useInternForm(
   }
 
 function isValid(): boolean {
-  const validationError = validateInternForm(
-    form.name,
-    form.score
-  )
+  const validationError = validateInternForm(form)
 
   if (validationError) {
     setError(validationError)

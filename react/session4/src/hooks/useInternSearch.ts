@@ -1,14 +1,9 @@
 import { useMemo, useState } from 'react'
-import { filterInterns } from '../utils/intern-utils'
-
-
-interface Intern {
-  id: number
-  name: string
-  score: number
-  role: string
-  isPresent: boolean
-}
+import {
+  calculateAverageScore,
+  filterInterns,
+} from '../services/intern-service'
+import type { Intern } from '../types/intern'
 
 interface UseInternSearchReturn {
   search: string
@@ -33,13 +28,7 @@ function useInternSearch(interns: Intern[]): UseInternSearchReturn {
     () => ({
       total: interns.length,
       present: interns.filter(i => i.isPresent).length,
-      avg:
-        interns.length > 0
-          ? Math.round(
-              interns.reduce((sum, intern) => sum + intern.score, 0) /
-                interns.length
-            )
-          : 0,
+      avg: calculateAverageScore(interns),
     }),
     [interns]
   )

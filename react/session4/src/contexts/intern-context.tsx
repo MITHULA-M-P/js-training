@@ -1,23 +1,18 @@
+import { createContext, useContext, useEffect, type ReactNode } from 'react'
+import { useInternRepository } from '../repositories/intern-repository'
 import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from 'react'
+  calculateAverageScore,
+  createIntern,
+} from '../services/intern-service'
+import type { Intern, InternFormState } from '../types/intern'
 
-export interface Intern {
-  id: number
-  name: string
-  score: number
-  role: string
-  isPresent: boolean
-}
+export type { Intern } from '../types/intern'
 
 interface InternContextType {
   interns: Intern[]
   isLoading: boolean
-  addIntern: (intern: Omit<Intern, 'id'>) => void
+  averageScore: number
+  addIntern: (form: InternFormState) => void
   removeIntern: (id: number) => void
 }
 
@@ -26,90 +21,47 @@ interface InternProviderProps {
   generateId?: () => number
 }
 
+const initialInterns: Intern[] = [
+  { id: 1, name: 'Rahul', score: 92, role: 'Frontend', isPresent: true },
+  { id: 2, name: 'Priya', score: 78, role: 'Backend', isPresent: true },
+  { id: 3, name: 'Amit', score: 45, role: 'Frontend', isPresent: false },
+  { id: 4, name: 'Sneha', score: 95, role: 'Fullstack', isPresent: true },
+]
+
 const InternContext = createContext<InternContextType | null>(null)
 
+// Wiring layer: it connects pure services with repository state for the UI.
 export function InternProvider({
   children,
-  generateId = () => Date.now(),
+  generateId = Date.now,
 }: InternProviderProps) {
-  const [interns, setInterns] = useState<Intern[]>([])
-  const [isLoading, setIsLoading] = useState<boolean>(true)
+  const repository = useInternRepository()
 
   useEffect(() => {
-    setTimeout(() => {
-      setInterns([
-        {
-          id: 1,
-          name: 'Rahul',
-          score: 92,
-          role: 'Frontend',
-          isPresent: true,
-        },
-        {
-          id: 2,
-          name: 'Priya',
-          score: 78,
-          role: 'Backend',
-          isPresent: true,
-        },
-        {
-          id: 3,
-          name: 'Amit',
-          score: 45,
-          role: 'Frontend',
-          isPresent: false,
-        },
-        {
-          id: 4,
-          name: 'Sneha',
-          score: 95,
-          role: 'Fullstack',
-          isPresent: true,
-        },
-      ])
-
-      setIsLoading(false)
+    const timer = window.setTimeout(() => {
+      if (repository.interns.length === 0) {
+        repository.replace(initialInterns)
+      } else {
+        repository.finishLoading()
+      }
     }, 800)
+    return () => window.clearTimeout(timer)
   }, [])
 
-  function addIntern(intern: Omit<Intern, 'id'>): void {
-    setInterns(prev => [
-      ...prev,
-      {
-        ...intern,
-        id: generateId(),
-      },
-    ])
+  const value: InternContextType = {
+    interns: repository.interns,
+    isLoading: repository.isLoading,
+    averageScore: calculateAverageScore(repository.interns),
+    addIntern: form => repository.add(createIntern(form, generateId)),
+    removeIntern: repository.remove,
   }
 
-  function removeIntern(id: number): void {
-    setInterns(prev =>
-      prev.filter(intern => intern.id !== id)
-    )
-  }
-
-  return (
-    <InternContext.Provider
-      value={{
-        interns,
-        isLoading,
-        addIntern,
-        removeIntern,
-      }}
-    >
-      {children}
-    </InternContext.Provider>
-  )
+  return <InternContext.Provider value={value}>{children}</InternContext.Provider>
 }
 
 export function useInterns(): InternContextType {
   const context = useContext(InternContext)
-
-  if (!context) {
-    throw new Error(
-      'useInterns must be used inside InternProvider'
-    )
-  }
+  if (!context) throw new Error('useInterns must be used inside InternProvider')
 
   return context
 }

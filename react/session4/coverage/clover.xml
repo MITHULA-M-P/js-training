@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1785818873628" clover="3.2.0">
-  <project timestamp="1785818873628" name="All files">
-    <metrics statements="79" coveredstatements="73" conditionals="51" coveredconditionals="44" methods="44" coveredmethods="38" elements="174" coveredelements="155" complexity="0" loc="79" ncloc="79" packages="5" files="14" classes="14"/>
+<coverage generated="1785821661803" clover="3.2.0">
+  <project timestamp="1785821661803" name="All files">
+    <metrics statements="109" coveredstatements="99" conditionals="66" coveredconditionals="57" methods="62" coveredmethods="55" elements="237" coveredelements="211" complexity="0" loc="109" ncloc="109" packages="7" files="17" classes="17"/>
     <package name="components">
-      <metrics statements="18" coveredstatements="16" conditionals="16" coveredconditionals="13" methods="12" coveredmethods="9"/>
+      <metrics statements="20" coveredstatements="17" conditionals="16" coveredconditionals="13" methods="14" coveredmethods="10"/>
       <file name="AddInternForm.tsx" path="C:\Users\SmilE\js-training\react\session4\src\components\AddInternForm.tsx">
         <metrics statements="3" coveredstatements="3" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
         <line num="5" count="37" type="stmt"/>
@@ -40,27 +40,31 @@
         <line num="22" count="0" type="stmt"/>
         <line num="26" count="1" type="stmt"/>
       </file>
+      <file name="SummaryBar.tsx" path="C:\Users\SmilE\js-training\react\session4\src\components\SummaryBar.tsx">
+        <metrics statements="2" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="2" coveredmethods="1"/>
+        <line num="12" count="1" type="stmt"/>
+        <line num="29" count="0" type="stmt"/>
+      </file>
     </package>
     <package name="contexts">
-      <metrics statements="24" coveredstatements="20" conditionals="7" coveredconditionals="4" methods="14" coveredmethods="11"/>
+      <metrics statements="23" coveredstatements="19" conditionals="9" coveredconditionals="4" methods="10" coveredmethods="9"/>
       <file name="intern-context.tsx" path="C:\Users\SmilE\js-training\react\session4\src\contexts\intern-context.tsx">
-        <metrics statements="16" coveredstatements="13" conditionals="3" coveredconditionals="2" methods="10" coveredmethods="7"/>
-        <line num="29" count="8" type="stmt"/>
-        <line num="33" count="2" type="cond" truecount="1" falsecount="0"/>
-        <line num="35" count="25" type="stmt"/>
-        <line num="36" count="25" type="stmt"/>
+        <metrics statements="15" coveredstatements="12" conditionals="5" coveredconditionals="2" methods="6" coveredmethods="5"/>
+        <line num="24" count="8" type="stmt"/>
+        <line num="31" count="8" type="stmt"/>
         <line num="38" count="25" type="stmt"/>
-        <line num="39" count="23" type="stmt"/>
-        <line num="40" count="5" type="stmt"/>
-        <line num="71" count="5" type="stmt"/>
-        <line num="76" count="2" type="stmt"/>
-        <line num="86" count="0" type="stmt"/>
-        <line num="87" count="0" type="stmt"/>
-        <line num="91" count="25" type="stmt"/>
-        <line num="106" count="38" type="stmt"/>
-        <line num="108" count="38" type="cond" truecount="1" falsecount="1"/>
-        <line num="109" count="0" type="stmt"/>
-        <line num="114" count="38" type="stmt"/>
+        <line num="40" count="25" type="stmt"/>
+        <line num="41" count="23" type="stmt"/>
+        <line num="42" count="0" type="cond" truecount="0" falsecount="2"/>
+        <line num="43" count="0" type="stmt"/>
+        <line num="45" count="0" type="stmt"/>
+        <line num="48" count="23" type="stmt"/>
+        <line num="51" count="25" type="stmt"/>
+        <line num="55" count="2" type="stmt"/>
+        <line num="59" count="25" type="stmt"/>
+        <line num="63" count="38" type="stmt"/>
+        <line num="64" count="38" type="cond" truecount="1" falsecount="1"/>
+        <line num="66" count="38" type="stmt"/>
       </file>
       <file name="theme-context.tsx" path="C:\Users\SmilE\js-training\react\session4\src\contexts\theme-context.tsx">
         <metrics statements="8" coveredstatements="7" conditionals="4" coveredconditionals="2" methods="4" coveredmethods="4"/>
@@ -86,24 +90,74 @@
       </file>
       <file name="useInternForm.ts" path="C:\Users\SmilE\js-training\react\session4\src\hooks\useInternForm.ts">
         <metrics statements="18" coveredstatements="18" conditionals="10" coveredconditionals="9" methods="6" coveredmethods="6"/>
-        <line num="23" count="3" type="stmt"/>
-        <line num="33" count="52" type="stmt"/>
-        <line num="34" count="52" type="stmt"/>
-        <line num="39" count="30" type="stmt"/>
-        <line num="41" count="30" type="stmt"/>
-        <line num="43" count="30" type="stmt"/>
-        <line num="55" count="4" type="stmt"/>
+        <line num="16" count="3" type="stmt"/>
+        <line num="26" count="52" type="stmt"/>
+        <line num="27" count="52" type="stmt"/>
+        <line num="32" count="30" type="stmt"/>
+        <line num="34" count="30" type="stmt"/>
+        <line num="36" count="30" type="stmt"/>
+        <line num="48" count="4" type="stmt"/>
+        <line num="49" count="4" type="stmt"/>
+        <line num="53" count="10" type="stmt"/>
+        <line num="55" count="10" type="cond" truecount="2" falsecount="0"/>
+        <line num="56" count="6" type="stmt"/>
+        <line num="57" count="6" type="stmt"/>
+        <line num="60" count="4" type="stmt"/>
+        <line num="61" count="4" type="stmt"/>
+        <line num="65" count="7" type="cond" truecount="4" falsecount="0"/>
+        <line num="67" count="3" type="stmt"/>
+        <line num="68" count="3" type="stmt"/>
+        <line num="71" count="52" type="stmt"/>
+      </file>
+    </package>
+    <package name="repositories">
+      <metrics statements="21" coveredstatements="18" conditionals="4" coveredconditionals="4" methods="13" coveredmethods="11"/>
+      <file name="intern-repository.ts" path="C:\Users\SmilE\js-training\react\session4\src\repositories\intern-repository.ts">
+        <metrics statements="21" coveredstatements="18" conditionals="4" coveredconditionals="4" methods="13" coveredmethods="11"/>
+        <line num="4" count="9" type="stmt"/>
+        <line num="7" count="32" type="stmt"/>
+        <line num="8" count="32" type="stmt"/>
+        <line num="9" count="32" type="cond" truecount="2" falsecount="0"/>
+        <line num="11" count="0" type="stmt"/>
+        <line num="17" count="41" type="stmt"/>
+        <line num="18" count="41" type="stmt"/>
+        <line num="20" count="41" type="stmt"/>
+        <line num="21" count="41" type="stmt"/>
+        <line num="24" count="41" type="stmt"/>
+        <line num="25" count="12" type="stmt"/>
+        <line num="27" count="41" type="stmt"/>
+        <line num="28" count="3" type="stmt"/>
+        <line num="30" count="41" type="stmt"/>
+        <line num="31" count="2" type="stmt"/>
+        <line num="32" count="3" type="cond" truecount="2" falsecount="0"/>
+        <line num="35" count="41" type="stmt"/>
+        <line num="36" count="0" type="stmt"/>
+        <line num="37" count="0" type="stmt"/>
+        <line num="40" count="41" type="stmt"/>
+        <line num="42" count="41" type="stmt"/>
+      </file>
+    </package>
+    <package name="services">
+      <metrics statements="17" coveredstatements="17" conditionals="19" coveredconditionals="19" methods="9" coveredmethods="9"/>
+      <file name="intern-service.ts" path="C:\Users\SmilE\js-training\react\session4\src\services\intern-service.ts">
+        <metrics statements="17" coveredstatements="17" conditionals="19" coveredconditionals="19" methods="9" coveredmethods="9"/>
+        <line num="8" count="4" type="stmt"/>
+        <line num="9" count="4" type="cond" truecount="2" falsecount="0"/>
+        <line num="11" count="3" type="stmt"/>
+        <line num="21" count="24" type="cond" truecount="2" falsecount="0"/>
+        <line num="22" count="15" type="cond" truecount="4" falsecount="0"/>
+        <line num="23" count="4" type="stmt"/>
+        <line num="26" count="11" type="stmt"/>
+        <line num="30" count="28" type="cond" truecount="2" falsecount="0"/>
+        <line num="32" count="9" type="stmt"/>
+        <line num="33" count="5" type="stmt"/>
+        <line num="37" count="3" type="cond" truecount="2" falsecount="0"/>
+        <line num="41" count="8" type="stmt"/>
+        <line num="42" count="8" type="cond" truecount="2" falsecount="0"/>
+        <line num="44" count="6" type="stmt"/>
+        <line num="46" count="18" type="cond" truecount="2" falsecount="0"/>
+        <line num="55" count="3" type="cond" truecount="2" falsecount="0"/>
         <line num="56" count="4" type="stmt"/>
-        <line num="60" count="10" type="stmt"/>
-        <line num="65" count="10" type="cond" truecount="2" falsecount="0"/>
-        <line num="66" count="6" type="stmt"/>
-        <line num="67" count="6" type="stmt"/>
-        <line num="70" count="4" type="stmt"/>
-        <line num="71" count="4" type="stmt"/>
-        <line num="75" count="7" type="cond" truecount="4" falsecount="0"/>
-        <line num="77" count="3" type="stmt"/>
-        <line num="78" count="3" type="stmt"/>
-        <line num="81" count="52" type="stmt"/>
       </file>
     </package>
     <package name="test">
@@ -116,26 +170,17 @@
       </file>
     </package>
     <package name="utils">
-      <metrics statements="11" coveredstatements="11" conditionals="12" coveredconditionals="12" methods="4" coveredmethods="4"/>
+      <metrics statements="2" coveredstatements="2" conditionals="2" coveredconditionals="2" methods="2" coveredmethods="2"/>
       <file name="generate-id.ts" path="C:\Users\SmilE\js-training\react\session4\src\utils\generate-id.ts">
         <metrics statements="1" coveredstatements="1" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
         <line num="5" count="3" type="stmt"/>
       </file>
       <file name="intern-utils.ts" path="C:\Users\SmilE\js-training\react\session4\src\utils\intern-utils.ts">
-        <metrics statements="5" coveredstatements="5" conditionals="4" coveredconditionals="4" methods="2" coveredmethods="2"/>
-        <line num="13" count="5" type="cond" truecount="2" falsecount="0"/>
-        <line num="14" count="1" type="stmt"/>
-        <line num="17" count="4" type="stmt"/>
-        <line num="19" count="4" type="stmt"/>
-        <line num="21" count="12" type="cond" truecount="2" falsecount="0"/>
+        <metrics statements="0" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
       </file>
       <file name="intern-validation.ts" path="C:\Users\SmilE\js-training\react\session4\src\utils\intern-validation.ts">
-        <metrics statements="5" coveredstatements="5" conditionals="6" coveredconditionals="6" methods="1" coveredmethods="1"/>
-        <line num="5" count="17" type="cond" truecount="2" falsecount="0"/>
-        <line num="6" count="7" type="stmt"/>
-        <line num="9" count="10" type="cond" truecount="4" falsecount="0"/>
-        <line num="10" count="3" type="stmt"/>
-        <line num="13" count="7" type="stmt"/>
+        <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
+        <line num="5" count="7" type="stmt"/>
       </file>
     </package>
   </project>
