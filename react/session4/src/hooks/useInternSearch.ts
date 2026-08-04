@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react'
+import {
+  calculateAverageScore,
+  filterInterns,
+} from '../services/intern-service'
+import type { Intern } from '../types/intern'
 
-interface Intern {
-  id: number
-  name: string
-  score: number
-  role: string
-  isPresent: boolean
-}
+// Silent failure audit — useInternSearch.ts
+// No silent error defaults, swallowed exceptions, or ambiguous error returns were found.
 
 interface UseInternSearchReturn {
   search: string
@@ -23,24 +23,15 @@ function useInternSearch(interns: Intern[]): UseInternSearchReturn {
   const [search, setSearch] = useState<string>('')
 
   const filtered = useMemo(
-    () =>
-      interns.filter(intern =>
-        intern.name.toLowerCase().includes(search.toLowerCase())
-      ),
-    [interns, search]
-  )
+  () => filterInterns(interns, search),
+  [interns, search]
+)
 
   const stats = useMemo(
     () => ({
       total: interns.length,
       present: interns.filter(i => i.isPresent).length,
-      avg:
-        interns.length > 0
-          ? Math.round(
-              interns.reduce((sum, intern) => sum + intern.score, 0) /
-                interns.length
-            )
-          : 0,
+      avg: calculateAverageScore(interns),
     }),
     [interns]
   )
@@ -59,3 +50,5 @@ function useInternSearch(interns: Intern[]): UseInternSearchReturn {
 // 'interns' or 'search' changes, improving performance.
 
 export default useInternSearch
+
+// Highest-risk pattern: none currently; invalid intern data is rejected at the service boundary.
