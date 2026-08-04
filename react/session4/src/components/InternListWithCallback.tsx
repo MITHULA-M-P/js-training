@@ -2,6 +2,7 @@ import { useCallback } from 'react'
 import { useInterns } from '../contexts/intern-context'
 import { useTheme } from '../contexts/theme-context'
 
+
 interface InternRowProps {
   id: number
   name: string

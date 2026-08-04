@@ -1,11 +1,6 @@
 import { useState, type ChangeEvent } from 'react'
-
-interface InternFormState {
-  name: string
-  score: number
-  isPresent: boolean
-  role: string
-}
+import { validateInternForm } from '../services/intern-service'
+import type { InternFormState } from '../types/intern'
 
 interface UseInternFormReturn {
   form: InternFormState
@@ -15,6 +10,7 @@ interface UseInternFormReturn {
   ) => void
   handleReset: () => void
   isValid: () => boolean
+  submit: () => void
 }
 
 const initialForm: InternFormState = {
@@ -24,44 +20,52 @@ const initialForm: InternFormState = {
   role: 'Frontend',
 }
 
-function useInternForm(): UseInternFormReturn {
+function useInternForm(
+  addIntern?: (form: InternFormState) => void
+): UseInternFormReturn {
   const [form, setForm] = useState<InternFormState>(initialForm)
   const [error, setError] = useState<string>('')
 
-  function handleChange(
-    e: ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ): void {
-    const { name, value, type } = e.target
+ function handleChange(
+  e: ChangeEvent<HTMLInputElement | HTMLSelectElement>
+): void {
+  const { name, value, type } = e.target;
 
-    setForm(prev => ({
-      ...prev,
-      [name]:
-        type === 'checkbox'
-          ? (e.target as HTMLInputElement).checked
-          : name === 'score'
+  setError(''); // Add this line
+
+  setForm(prev => ({
+    ...prev,
+    [name]:
+      type === 'checkbox'
+        ? (e.target as HTMLInputElement).checked
+        : name === 'score'
           ? Number(value)
           : value,
-    }))
-  }
+  }));
+}
 
   function handleReset(): void {
     setForm(initialForm)
     setError('')
   }
 
-  function isValid(): boolean {
-    if (!form.name.trim()) {
-      setError('Name is required')
-      return false
-    }
+function isValid(): boolean {
+  const validationError = validateInternForm(form)
 
-    if (form.score < 0 || form.score > 100) {
-      setError('Score must be between 0 and 100')
-      return false
-    }
+  if (validationError) {
+    setError(validationError)
+    return false
+  }
 
-    setError('')
-    return true
+  setError('')
+  return true
+}
+
+  function submit(): void {
+    if (!isValid() || !addIntern) return
+
+    addIntern(form)
+    handleReset()
   }
 
   return {
@@ -70,6 +74,7 @@ function useInternForm(): UseInternFormReturn {
     handleChange,
     handleReset,
     isValid,
+    submit,
   }
 }
 
