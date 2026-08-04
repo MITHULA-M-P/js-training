@@ -42,6 +42,29 @@ describe('intern service', () => {
     expect(validateInternForm(FORM)).toBeNull()
   })
 
+  test('fails fast when the form itself is missing', () => {
+    expect(() => validateInternForm(undefined as never)).toThrow(
+      'Assertion failed: validateInternForm: expected form object, got: undefined'
+    )
+  })
+
+  test('fails fast when name is not a string', () => {
+    expect(() => validateInternForm({ ...FORM, name: 42 } as never)).toThrow(
+      'Assertion failed: validateInternForm: expected name string, got: number'
+    )
+  })
+
+  test('fails fast when score is not a finite number', () => {
+    expect(() => validateInternForm({ ...FORM, score: Number.NaN })).toThrow(
+      'Assertion failed: validateInternForm: expected finite score number, got: NaN'
+    )
+  })
+
+  test('returns a validation error for scores below and above the allowed range', () => {
+    expect(validateInternForm({ ...FORM, score: -1 })).toBe('Score must be between 0 and 100')
+    expect(validateInternForm({ ...FORM, score: 101 })).toBe('Score must be between 0 and 100')
+  })
+
   test('calculates rounded averages and handles an empty list', () => {
     expect(calculateAverageScore([])).toBe(0)
     expect(calculateAverageScore(INTERNS)).toBe(72)

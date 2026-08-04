@@ -1,4 +1,5 @@
 import type { Intern, InternFormState } from '../types/intern'
+import { assert } from '../utils/assert'
 
 // Pure business rules for the intern domain. This layer has no React imports.
 export function createIntern(
@@ -6,7 +7,11 @@ export function createIntern(
   generateId: () => number = Date.now
 ): Intern {
   const validationError = validateInternForm(form)
-  if (validationError) throw new Error(validationError)
+  if (validationError) {
+    throw new Error(
+      `createIntern: expected valid form, got: ${JSON.stringify(form)}; ${validationError}`
+    )
+  }
 
   return {
     id: generateId(),
@@ -18,6 +23,23 @@ export function createIntern(
 }
 
 export function validateInternForm(form: InternFormState): string | null {
+  assert(
+    form !== null && typeof form === 'object',
+    `validateInternForm: expected form object, got: ${form === null ? 'null' : typeof form}`
+  )
+  assert(
+    typeof form.name === 'string',
+    `validateInternForm: expected name string, got: ${typeof form.name}`
+  )
+  assert(
+    typeof form.score === 'number' && Number.isFinite(form.score),
+    `validateInternForm: expected finite score number, got: ${String(form.score)}`
+  )
+  assert(
+    typeof form.role === 'string' && form.role.trim().length > 0,
+    `validateInternForm: expected non-empty role string, got: ${JSON.stringify(form.role)}`
+  )
+
   if (!form.name.trim()) return 'Name is required'
   if (form.score < 0 || form.score > 100) {
     return 'Score must be between 0 and 100'
@@ -53,5 +75,12 @@ export function sortInternsByScore(
   order: 'asc' | 'desc'
 ): Intern[] {
   const direction = order === 'asc' ? 1 : -1
-  return [...interns].sort((left, right) => direction * (left.score - right.score))
+  const result = [...interns].sort(
+    (left, right) => direction * (left.score - right.score)
+  )
+  const isSorted = result.every((intern, index) =>
+    index === 0 || direction * (result[index - 1].score - intern.score) <= 0
+  )
+  assert(isSorted, `sortInternsByScore: expected ${order} scores, got: ${JSON.stringify(result)}`)
+  return result
 }

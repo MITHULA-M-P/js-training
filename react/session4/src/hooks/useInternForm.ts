@@ -1,6 +1,10 @@
 import { useState, type ChangeEvent } from 'react'
 import { validateInternForm } from '../services/intern-service'
 import type { InternFormState } from '../types/intern'
+import { assert } from '../utils/assert'
+
+// Silent failure audit — useInternForm.ts
+// Previous risk: submit returned silently when addIntern was missing.
 
 interface UseInternFormReturn {
   form: InternFormState
@@ -62,7 +66,11 @@ function isValid(): boolean {
 }
 
   function submit(): void {
-    if (!isValid() || !addIntern) return
+    assert(
+      typeof addIntern === 'function',
+      `useInternForm.submit: expected addIntern callback, got: ${typeof addIntern}`
+    )
+    if (!isValid()) return
 
     addIntern(form)
     handleReset()
@@ -83,3 +91,5 @@ function isValid(): boolean {
 // that uses this hook.
 
 export default useInternForm
+
+// Highest-risk pattern: a missing callback used to make a valid submit appear successful.

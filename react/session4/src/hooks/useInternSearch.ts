@@ -5,6 +5,9 @@ import {
 } from '../services/intern-service'
 import type { Intern } from '../types/intern'
 
+// Silent failure audit — useInternSearch.ts
+// No silent error defaults, swallowed exceptions, or ambiguous error returns were found.
+
 interface UseInternSearchReturn {
   search: string
   setSearch: (value: string) => void
@@ -47,3 +50,5 @@ function useInternSearch(interns: Intern[]): UseInternSearchReturn {
 // 'interns' or 'search' changes, improving performance.
 
 export default useInternSearch
+
+// Highest-risk pattern: none currently; invalid intern data is rejected at the service boundary.

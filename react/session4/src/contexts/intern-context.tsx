@@ -6,6 +6,8 @@ import {
 } from '../services/intern-service'
 import type { Intern, InternFormState } from '../types/intern'
 
+// Silent failure audit — intern-context.tsx
+// Previous risk: seed data was stored without runtime validation at the context boundary.
 export type { Intern } from '../types/intern'
 
 interface InternContextType {
@@ -30,6 +32,41 @@ const initialInterns: Intern[] = [
 
 const InternContext = createContext<InternContextType | null>(null)
 
+export function validateInternResponse(data: unknown): Intern[] {
+  if (!Array.isArray(data)) {
+    throw new Error(
+      `validateInternResponse: expected array, got: ${data === null ? 'null' : typeof data}`
+    )
+  }
+
+  return data.map((item, index) => {
+    if (!item || typeof item !== 'object') {
+      throw new Error(
+        `validateInternResponse: expected item[${index}] object, got: ${item === null ? 'null' : typeof item}`
+      )
+    }
+
+    const candidate = item as Record<string, unknown>
+    if (typeof candidate.id !== 'number') {
+      throw new Error(`validateInternResponse: expected item[${index}].id number, got: ${typeof candidate.id}`)
+    }
+    if (typeof candidate.name !== 'string' || !candidate.name.trim()) {
+      throw new Error(`validateInternResponse: expected item[${index}].name non-empty string, got: ${JSON.stringify(candidate.name)}`)
+    }
+    if (typeof candidate.score !== 'number' || candidate.score < 0 || candidate.score > 100) {
+      throw new Error(`validateInternResponse: expected item[${index}].score in 0–100, got: ${String(candidate.score)}`)
+    }
+    if (typeof candidate.role !== 'string' || !candidate.role.trim()) {
+      throw new Error(`validateInternResponse: expected item[${index}].role non-empty string, got: ${JSON.stringify(candidate.role)}`)
+    }
+    if (typeof candidate.isPresent !== 'boolean') {
+      throw new Error(`validateInternResponse: expected item[${index}].isPresent boolean, got: ${typeof candidate.isPresent}`)
+    }
+
+    return candidate as unknown as Intern
+  })
+}
+
 // Wiring layer: it connects pure services with repository state for the UI.
 export function InternProvider({
   children,
@@ -40,7 +77,7 @@ export function InternProvider({
   useEffect(() => {
     const timer = window.setTimeout(() => {
       if (repository.interns.length === 0) {
-        repository.replace(initialInterns)
+        repository.replace(validateInternResponse(initialInterns))
       } else {
         repository.finishLoading()
       }
@@ -61,7 +98,11 @@ export function InternProvider({
 
 export function useInterns(): InternContextType {
   const context = useContext(InternContext)
-  if (!context) throw new Error('useInterns must be used inside InternProvider')
+  if (!context) {
+    throw new Error('useInterns: expected an InternProvider ancestor, got: no context')
+  }
 
   return context
 }
+
+// Highest-risk pattern: unvalidated external data would otherwise reach shared state and fail later.

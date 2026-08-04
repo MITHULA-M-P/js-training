@@ -89,3 +89,11 @@ test('handleChange updates the name field', () => {
   // Assert
   expect(result.current.form.name).toBe('Sneha')
 })
+
+test('fails fast when submit has no injected addIntern callback', () => {
+  const { result } = renderHook(() => useInternForm())
+
+  expect(() => result.current.submit()).toThrow(
+    'Assertion failed: useInternForm.submit: expected addIntern callback, got: undefined'
+  )
+})

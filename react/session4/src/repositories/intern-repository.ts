@@ -7,8 +7,10 @@ function readStoredInterns(): Intern[] {
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY)
     return saved ? JSON.parse(saved) as Intern[] : []
-  } catch {
-    return []
+  } catch (error) {
+    throw new Error(
+      `readStoredInterns: expected valid JSON in ${STORAGE_KEY}, got: ${(error as Error).message}`
+    )
   }
 }
 
