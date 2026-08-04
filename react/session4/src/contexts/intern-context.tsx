@@ -17,17 +17,21 @@ export interface Intern {
 interface InternContextType {
   interns: Intern[]
   isLoading: boolean
-  addIntern: (intern: Intern) => void
+  addIntern: (intern: Omit<Intern, 'id'>) => void
   removeIntern: (id: number) => void
+}
+
+interface InternProviderProps {
+  children: ReactNode
+  generateId?: () => number
 }
 
 const InternContext = createContext<InternContextType | null>(null)
 
-interface InternProviderProps {
-  children: ReactNode
-}
-
-export function InternProvider({ children }: InternProviderProps) {
+export function InternProvider({
+  children,
+  generateId = () => Date.now(),
+}: InternProviderProps) {
   const [interns, setInterns] = useState<Intern[]>([])
   const [isLoading, setIsLoading] = useState<boolean>(true)
 
@@ -68,12 +72,20 @@ export function InternProvider({ children }: InternProviderProps) {
     }, 800)
   }, [])
 
-  function addIntern(intern: Intern): void {
-    setInterns(prev => [...prev, intern])
+  function addIntern(intern: Omit<Intern, 'id'>): void {
+    setInterns(prev => [
+      ...prev,
+      {
+        ...intern,
+        id: generateId(),
+      },
+    ])
   }
 
   function removeIntern(id: number): void {
-    setInterns(prev => prev.filter(intern => intern.id !== id))
+    setInterns(prev =>
+      prev.filter(intern => intern.id !== id)
+    )
   }
 
   return (
@@ -93,10 +105,10 @@ export function InternProvider({ children }: InternProviderProps) {
 export function useInterns(): InternContextType {
   const context = useContext(InternContext)
 
-  // Throw an error if the hook is used outside the provider.
-  // This prevents components from accessing an undefined context.
   if (!context) {
-    throw new Error('useInterns must be used inside InternProvider')
+    throw new Error(
+      'useInterns must be used inside InternProvider'
+    )
   }
 
   return context
