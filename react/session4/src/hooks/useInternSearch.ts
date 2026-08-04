@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react'
+import { filterInterns } from '../utils/intern-utils'
+
 
 interface Intern {
   id: number
@@ -23,12 +25,9 @@ function useInternSearch(interns: Intern[]): UseInternSearchReturn {
   const [search, setSearch] = useState<string>('')
 
   const filtered = useMemo(
-    () =>
-      interns.filter(intern =>
-        intern.name.toLowerCase().includes(search.toLowerCase())
-      ),
-    [interns, search]
-  )
+  () => filterInterns(interns, search),
+  [interns, search]
+)
 
   const stats = useMemo(
     () => ({
