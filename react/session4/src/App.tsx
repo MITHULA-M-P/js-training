@@ -1,5 +1,5 @@
 import Navbar from './components/Navbar'
-import ScoreStats from './components/ScoreStats'
+import SummaryBarContainer from './components/SummaryBarContainer'
 import AddInternForm from './components/AddInternForm'
 import InternSearch from './components/InternSearch'
 import InternListWithCallback from './components/InternListWithCallback'
@@ -10,7 +10,7 @@ function App() {
       <Navbar />
 
       <div style={{ padding: '16px' }}>
-        <ScoreStats />
+        <SummaryBarContainer />
 
         <AddInternForm />
 

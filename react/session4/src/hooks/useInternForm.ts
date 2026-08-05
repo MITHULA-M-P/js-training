@@ -1,11 +1,14 @@
+// Code Smell Audit — useInternForm.ts
+// Smell 1: Mixed responsibilities — manages form state, validation, and submission.
+// Smell 2: Magic string — 'score' and 'checkbox' appear directly in handleChange().
+// Smell 3: Complex conditional — nested ternary operator inside handleChange() reduces readability.
 import { useState, type ChangeEvent } from 'react'
+import { validateInternForm } from '../services/intern-service'
+import type { InternFormState } from '../types/intern'
+import { assert } from '../utils/assert'
 
-interface InternFormState {
-  name: string
-  score: number
-  isPresent: boolean
-  role: string
-}
+// Silent failure audit — useInternForm.ts
+// Previous risk: submit returned silently when addIntern was missing.
 
 interface UseInternFormReturn {
   form: InternFormState
@@ -15,6 +18,7 @@ interface UseInternFormReturn {
   ) => void
   handleReset: () => void
   isValid: () => boolean
+  submit: () => void
 }
 
 const initialForm: InternFormState = {
@@ -24,44 +28,56 @@ const initialForm: InternFormState = {
   role: 'Frontend',
 }
 
-function useInternForm(): UseInternFormReturn {
+function useInternForm(
+  addIntern?: (form: InternFormState) => void
+): UseInternFormReturn {
   const [form, setForm] = useState<InternFormState>(initialForm)
   const [error, setError] = useState<string>('')
 
-  function handleChange(
-    e: ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ): void {
-    const { name, value, type } = e.target
+ function handleChange(
+  e: ChangeEvent<HTMLInputElement | HTMLSelectElement>
+): void {
+  const { name, value, type } = e.target;
 
-    setForm(prev => ({
-      ...prev,
-      [name]:
-        type === 'checkbox'
-          ? (e.target as HTMLInputElement).checked
-          : name === 'score'
+  setError(''); // Add this line
+
+  setForm(prev => ({
+    ...prev,
+    [name]:
+      type === 'checkbox'
+        ? (e.target as HTMLInputElement).checked
+        : name === 'score'
           ? Number(value)
           : value,
-    }))
-  }
+  }));
+}
 
   function handleReset(): void {
     setForm(initialForm)
     setError('')
   }
 
-  function isValid(): boolean {
-    if (!form.name.trim()) {
-      setError('Name is required')
-      return false
-    }
+function isValid(): boolean {
+  const validationError = validateInternForm(form)
 
-    if (form.score < 0 || form.score > 100) {
-      setError('Score must be between 0 and 100')
-      return false
-    }
+  if (validationError) {
+    setError(validationError)
+    return false
+  }
 
-    setError('')
-    return true
+  setError('')
+  return true
+}
+
+  function submit(): void {
+    assert(
+      typeof addIntern === 'function',
+      `useInternForm.submit: expected addIntern callback, got: ${typeof addIntern}`
+    )
+    if (!isValid()) return
+
+    addIntern(form)
+    handleReset()
   }
 
   return {
@@ -70,6 +86,7 @@ function useInternForm(): UseInternFormReturn {
     handleChange,
     handleReset,
     isValid,
+    submit,
   }
 }
 
@@ -78,3 +95,8 @@ function useInternForm(): UseInternFormReturn {
 // that uses this hook.
 
 export default useInternForm
+
+// Highest-risk pattern: a missing callback used to make a valid submit appear successful.
+// Highest priority smell:
+// The nested conditional inside handleChange() should be refactored first because
+// it is the hardest part of the hook to read and maintain.
