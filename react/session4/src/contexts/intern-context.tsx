@@ -1,3 +1,9 @@
+// Code Smell Audit — intern-context.tsx
+// Smell 1: Mixed responsibilities — manages context, state, data loading, and CRUD operations.
+// Smell 2: Long function — InternProvider performs multiple unrelated tasks.
+// Smell 3: Hardcoded sample data — initial intern data is embedded directly in the provider.
+// Smell 4: Magic number — loading delay (800) is hardcoded.
+// Smell 5: Duplicate object structure — repeated intern object literals reduce maintainability.
 import { createContext, useContext, useEffect, type ReactNode } from 'react'
 import { useInternRepository } from '../repositories/intern-repository'
 import {
@@ -106,3 +112,7 @@ export function useInterns(): InternContextType {
 }
 
 // Highest-risk pattern: unvalidated external data would otherwise reach shared state and fail later.
+// Highest priority smell:
+// Mixed responsibilities should be addressed first because the provider currently
+// handles state management, data initialization, and business operations.
+// Splitting these responsibilities makes the file easier to understand and test.

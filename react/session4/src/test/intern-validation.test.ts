@@ -1,3 +1,7 @@
+// Code Smell Audit — intern-validation.ts
+// Smell 1: Magic numbers — minimum and maximum score values should use named constants.
+// Smell 2: Repeated validation messages — error strings should be extracted as constants.
+// Smell 3: Multiple validation rules in one function — acceptable for a validation utility but could grow over time.
 import { describe, it, expect } from 'vitest'
 import { validateInternForm } from '../utils/intern-validation'
 
@@ -42,3 +46,6 @@ Compared to testing the hook:
 
 Only input → output.
 */
+// Highest priority smell:
+// Magic numbers should be replaced with named constants because changing
+// the valid score range would otherwise require updating multiple locations.

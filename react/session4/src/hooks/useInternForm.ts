@@ -1,3 +1,7 @@
+// Code Smell Audit — useInternForm.ts
+// Smell 1: Mixed responsibilities — manages form state, validation, and submission.
+// Smell 2: Magic string — 'score' and 'checkbox' appear directly in handleChange().
+// Smell 3: Complex conditional — nested ternary operator inside handleChange() reduces readability.
 import { useState, type ChangeEvent } from 'react'
 import { validateInternForm } from '../services/intern-service'
 import type { InternFormState } from '../types/intern'
@@ -93,3 +97,6 @@ function isValid(): boolean {
 export default useInternForm
 
 // Highest-risk pattern: a missing callback used to make a valid submit appear successful.
+// Highest priority smell:
+// The nested conditional inside handleChange() should be refactored first because
+// it is the hardest part of the hook to read and maintain.
