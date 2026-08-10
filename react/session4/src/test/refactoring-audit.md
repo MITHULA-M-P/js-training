@@ -142,6 +142,8 @@ Unknown roles return `"Unknown"`.
 **Observation**
 
 Adding a new role now requires updating only the lookup object instead of modifying several conditional statements.
+
+
 ## Section 6 – Full Refactoring Cycle
 
 ### Function Refactored
